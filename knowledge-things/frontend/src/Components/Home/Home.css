@@ -1,0 +1,150 @@
+/* =========================
+   MAIN CONTAINER
+========================= */
+.home-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f3e8ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================
+   TITLE
+========================= */
+.title {
+  font-size: 48px;
+  color: #6b21a8;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+/* =========================
+   FLOATING IMAGE
+========================= */
+.home-image {
+  width: 280px;
+  margin: 10px 0 20px 0;
+  animation: floatImage 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes floatImage {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+.subtitle {
+  font-size: 20px;
+  color: #7c3aed;
+  margin-bottom: 25px;
+  z-index: 2;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.start-button {
+  background-color: #ffd84d;
+  color: #333;
+  padding: 12px 35px;
+  font-size: 18px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+  z-index: 2;
+}
+
+.start-button:hover {
+  background-color: #facc15;
+  transform: scale(1.05);
+}
+
+/* =========================
+   FLOATING CIRCLES
+========================= */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 216, 77, 0.15);
+  animation: floatCircle 8s ease-in-out infinite;
+}
+
+.circle1 {
+  width: 140px;
+  height: 140px;
+  top: 10%;
+  left: 8%;
+}
+
+.circle2 {
+  width: 100px;
+  height: 100px;
+  bottom: 15%;
+  right: 10%;
+}
+
+@keyframes floatCircle {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* =========================
+   FLOATING STARS
+========================= */
+.star {
+  position: absolute;
+  font-size: 30px;
+  animation: floatStar 5s ease-in-out infinite;
+}
+
+.star1 {
+  top: 12%;
+  left: 25%;
+  animation-delay: 0s;
+}
+
+.star2 {
+  bottom: 18%;
+  right: 22%;
+  animation-delay: 2s;
+}
+
+@keyframes floatStar {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-25px) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+}

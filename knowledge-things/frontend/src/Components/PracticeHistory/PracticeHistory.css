@@ -1,0 +1,54 @@
+.history-container {
+  padding: 40px;
+  text-align: center;
+  background-color: #f3e8ff;
+  min-height: 100vh;
+}
+
+.history-table {
+  margin: 20px auto;
+  border-collapse: collapse;
+  width: 90%;
+}
+
+.history-table th,
+.history-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.history-table th {
+  background-color: #ffd84d;
+}
+
+.history-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-card {
+  background: #f3e8ff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+}
+
+.history-card h3 {
+  margin: 0 0 10px 0;
+}
+
+.history-players {
+  margin-bottom: 8px;
+}
+
+.back-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #6b21a8;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}

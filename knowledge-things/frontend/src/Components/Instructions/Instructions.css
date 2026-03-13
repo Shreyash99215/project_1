@@ -1,0 +1,70 @@
+.instructions-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f3e8ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.instructions-container h1 {
+  color: #6b21a8;
+}
+
+.instructions-box {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.instruction-item p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.button-group {
+  display: flex;
+  gap: 20px;
+}
+
+.back-button {
+  background-color: #e9d5ff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background-color: #d8b4fe;
+}
+
+.start-button {
+  background-color: #ffd84d;
+  padding: 10px 25px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.start-button:hover {
+  background-color: #facc15;
+  transform: scale(1.05);
+}

@@ -1,0 +1,51 @@
+.player-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f3e8ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-container h1 {
+  color: #6b21a8;
+  margin-bottom: 20px;
+}
+
+.player-input {
+  width: 250px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #d8b4fe;
+  font-size: 16px;
+}
+
+.add-button {
+  background-color: #e9d5ff;
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: #d8b4fe;
+}
+
+.continue-button {
+  background-color: #ffd84d;
+  padding: 10px 30px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.continue-button:hover {
+  background-color: #facc15;
+  transform: scale(1.05);
+  transition: 0.2s;
+}
