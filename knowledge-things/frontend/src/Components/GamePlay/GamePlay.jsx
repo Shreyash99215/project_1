@@ -8,34 +8,27 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
   const [timeLeft, setTimeLeft] = useState(10);
   const [loading, setLoading] = useState(true);
 
-  // 🎮 Multiplayer Scores
   const [playerScores, setPlayerScores] = useState(
-    players.map((player) => ({ name: player, score: 0 }))
+    players.map((player) => ({ name: player, score: 0 })),
   );
 
-  // ♿ Accessibility States
   const [fontSize, setFontSize] = useState(20);
   const [highContrast, setHighContrast] = useState(false);
 
-  // 🔥 Fetch Questions
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/ai/generate",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ subject, difficulty }),
-          }
-        );
+        const response = await fetch("http://localhost:5000/api/ai/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ subject, difficulty }),
+        });
 
         const data = await response.json();
         setQuestions(Array.isArray(data) ? data : []);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching questions:", error);
-        setQuestions([]);
         setLoading(false);
       }
     };
@@ -45,14 +38,12 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
 
   const currentQuestion = questions[currentIndex];
 
-  // 🎯 Turn System
   const currentPlayerIndex =
     players.length > 0 ? currentIndex % players.length : 0;
 
   const currentPlayer =
     players.length > 0 ? players[currentPlayerIndex] : "Player";
 
-  // ⏳ Timer
   useEffect(() => {
     if (!currentQuestion) return;
 
@@ -68,21 +59,6 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
     return () => clearTimeout(timer);
   }, [timeLeft, currentIndex, currentQuestion]);
 
-  // ⌨ Keyboard Accessibility
-  useEffect(() => {
-    const handleKeyPress = (e) => {
-      if (!currentQuestion || selected) return;
-
-      if (e.key === "1") handleAnswer(currentQuestion.options[0]);
-      if (e.key === "2") handleAnswer(currentQuestion.options[1]);
-      if (e.key === "3") handleAnswer(currentQuestion.options[2]);
-      if (e.key === "4") handleAnswer(currentQuestion.options[3]);
-    };
-
-    window.addEventListener("keydown", handleKeyPress);
-    return () => window.removeEventListener("keydown", handleKeyPress);
-  }, [currentQuestion, selected]);
-
   const handleAnswer = (option) => {
     if (selected || !currentQuestion) return;
 
@@ -93,8 +69,8 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
         prevScores.map((player, index) =>
           index === currentPlayerIndex
             ? { ...player, score: player.score + 1 }
-            : player
-        )
+            : player,
+        ),
       );
     }
   };
@@ -109,50 +85,22 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
     }
   };
 
-  // 🔊 Text to Speech
   const speakQuestion = () => {
     if (!currentQuestion) return;
-    const speech = new SpeechSynthesisUtterance(
-      currentQuestion.question
-    );
+    const speech = new SpeechSynthesisUtterance(currentQuestion.question);
     window.speechSynthesis.speak(speech);
   };
 
-  // ✅ Safe Renders
-  if (loading) {
-    return (
-      <div className="game-container">
-        <h2>Generating Questions...</h2>
-      </div>
-    );
-  }
+  if (loading) return <div className="game-container">Loading...</div>;
 
-  if (!questions.length) {
-    return (
-      <div className="game-container">
-        <h2>No questions available.</h2>
-      </div>
-    );
-  }
-
-  if (!currentQuestion) {
-    return (
-      <div className="game-container">
-        <h2>Loading question...</h2>
-      </div>
-    );
-  }
+  if (!questions.length)
+    return <div className="game-container">No questions available.</div>;
 
   return (
-    <div
-      className={`game-container ${
-        highContrast ? "contrast-mode" : ""
-      }`}
-    >
-      <div className="game-header">
-        <div className="team-names">
-          Team: {players.length ? players.join(" & ") : "Players"}
-        </div>
+    <div className={`game-container ${highContrast ? "contrast-mode" : ""}`}>
+      {/* TOP SECTION */}
+      <div className="top-section">
+        <div className="team-name">👥 Team: {players.join(" & ")}</div>
 
         <div className="progress-bar">
           <div
@@ -162,29 +110,27 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
             }}
           ></div>
         </div>
+
+        <div className="info-row">
+          <div className="timer">⏳ Time Left: {timeLeft}s</div>
+
+          <div className="current-player">🎯 Turn: {currentPlayer}</div>
+        </div>
+
+        <div className="accessibility-controls">
+          <button onClick={speakQuestion}>🔊 Read</button>
+          <button onClick={() => setFontSize((f) => f + 2)}>A+</button>
+          <button onClick={() => setFontSize((f) => f - 2)}>A-</button>
+          <button onClick={() => setHighContrast(!highContrast)}>
+            🌓 Contrast
+          </button>
+        </div>
       </div>
 
-      <div className="timer">⏳ Time Left: {timeLeft}s</div>
-
-      <h3 className="current-player">
-        🎯 Current Turn: {currentPlayer}
-      </h3>
-
-      {/* Accessibility Controls */}
-      <div className="accessibility-controls">
-        <button onClick={speakQuestion}>🔊 Read</button>
-        <button onClick={() => setFontSize((f) => f + 2)}>A+</button>
-        <button onClick={() => setFontSize((f) => f - 2)}>A-</button>
-        <button onClick={() => setHighContrast(!highContrast)}>
-          🌓 Contrast
-        </button>
-      </div>
-
+      {/* QUESTION CARD */}
       <div className="question-card">
         <h2>
-          {subject === "math"
-            ? "🔢 Math Challenge"
-            : "📘 English Challenge"}
+          {subject === "math" ? "🔢 Math Challenge" : "📘 English Challenge"}
         </h2>
 
         <h3 style={{ fontSize: `${fontSize}px` }}>
@@ -212,12 +158,11 @@ function Gameplay({ subject, difficulty, players = [], onFinish }) {
 
         {selected && (
           <div className="feedback-section">
-            <p className="feedback-message">
+            <p>
               {selected === currentQuestion.answer
                 ? "🎉 Correct!"
                 : "❌ Incorrect!"}
             </p>
-
             <button className="next-button" onClick={handleNext}>
               Next →
             </button>

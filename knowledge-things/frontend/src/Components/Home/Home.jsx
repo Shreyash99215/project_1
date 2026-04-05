@@ -1,10 +1,17 @@
 import "./Home.css";
 import holdingBook from "../../assets/holding_book.png";
 
-function Home({ onStart }) {
+function Home({ onStart, onHistory, onLogout }) {
+
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem("user"));
+  } catch (e) {
+    user = null;
+  }
+
   return (
     <div className="home-container">
-      {/* Background Decorations */}
       <div className="circle circle1"></div>
       <div className="circle circle2"></div>
       <div className="star star1">⭐</div>
@@ -23,6 +30,15 @@ function Home({ onStart }) {
       <button className="start-button" onClick={onStart}>
         Start Game
       </button>
+
+      <div className="home-topbar">
+        <span>👋 {user?.name || "User"}</span>
+
+        <div>
+          <button onClick={onHistory}>📊 History</button>
+          <button onClick={onLogout}>🚪 Logout</button>
+        </div>
+      </div>
     </div>
   );
 }

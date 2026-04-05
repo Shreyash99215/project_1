@@ -134,6 +134,25 @@
   animation-delay: 2s;
 }
 
+.home-topbar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.home-topbar button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6b21a8;
+  color: white;
+  cursor: pointer;
+  gap: 15px;
+}
+
 @keyframes floatStar {
   0% {
     transform: translateY(0px) rotate(0deg);

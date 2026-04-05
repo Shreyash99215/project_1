@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Home from "./Components/Home/Home";
 import PlayerSetup from "./Components/Playersetup/playersetup";
 import SubjectSelection from "./Components/SubjectSelection/SubjectSelection";
@@ -6,22 +6,69 @@ import Instructions from "./Components/Instructions/Instructions";
 import Gameplay from "./Components/GamePlay/GamePlay";
 import Results from "./Components/Results/Results";
 import PracticeHistory from "./Components/PracticeHistory/PracticeHistory";
+import Login from "./Components/Auth/Login";
+import Register from "./Components/Auth/Register";
 
 function App() {
-  const [screen, setScreen] = useState("home");
+  // 🔐 AUTH STATE
+  const [user, setUser] = useState(null);
+
+  // 🎮 APP STATE
+  const [screen, setScreen] = useState("login");
   const [players, setPlayers] = useState([]);
   const [subject, setSubject] = useState("");
   const [difficulty, setDifficulty] = useState("easy");
 
-  // ✅ NEW: store full player scores array
   const [gameResults, setGameResults] = useState([]);
   const [totalQuestions, setTotalQuestions] = useState(0);
 
+  // ✅ AUTO LOGIN
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+      setScreen("home");
+    }
+  }, []);
+
+  // 🔐 LOGOUT FUNCTION
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    setUser(null);
+    setScreen("login");
+  };
+
   return (
     <>
-      {screen === "home" && <Home onStart={() => setScreen("playerSetup")} />}
+      {/* 🔐 LOGIN */}
+      {!user && screen === "login" && (
+        <Login
+          onLogin={(userData) => {
+            setUser(userData);
+            setScreen("home");
+          }}
+          goToRegister={() => setScreen("register")}
+        />
+      )}
 
-      {screen === "playerSetup" && (
+      {/* 🔐 REGISTER */}
+      {!user && screen === "register" && (
+        <Register goToLogin={() => setScreen("login")} />
+      )}
+
+      {/* 🏠 HOME */}
+      {user && screen === "home" && (
+        <Home
+          user={user}
+          onStart={() => setScreen("playerSetup")}
+          onHistory={() => setScreen("history")}
+          onLogout={handleLogout}
+        />
+      )}
+
+      {/* 👥 PLAYER SETUP */}
+      {user && screen === "playerSetup" && (
         <PlayerSetup
           onContinue={(playerList) => {
             setPlayers(playerList);
@@ -30,7 +77,8 @@ function App() {
         />
       )}
 
-      {screen === "subjectSelection" && (
+      {/* 📚 SUBJECT */}
+      {user && screen === "subjectSelection" && (
         <SubjectSelection
           onSelect={(chosenSubject, chosenDifficulty) => {
             setSubject(chosenSubject);
@@ -41,7 +89,8 @@ function App() {
         />
       )}
 
-      {screen === "instructions" && (
+      {/* 📖 INSTRUCTIONS */}
+      {user && screen === "instructions" && (
         <Instructions
           subject={subject}
           onStart={() => setScreen("gameplay")}
@@ -49,7 +98,8 @@ function App() {
         />
       )}
 
-      {screen === "gameplay" && (
+      {/* 🎮 GAMEPLAY */}
+      {user && screen === "gameplay" && (
         <Gameplay
           subject={subject}
           difficulty={difficulty}
@@ -82,7 +132,8 @@ function App() {
         />
       )}
 
-      {screen === "results" && (
+      {/* 🏆 RESULTS */}
+      {user && screen === "results" && (
         <Results
           playerScores={gameResults}
           totalQuestions={totalQuestions}
@@ -90,8 +141,9 @@ function App() {
         />
       )}
 
-      {screen === "history" && (
-        <PracticeHistory onBack={() => setScreen("home")} />
+      {/* 📊 HISTORY */}
+      {user && screen === "history" && (
+        <PracticeHistory user={user} onBack={() => setScreen("home")} />
       )}
     </>
   );
